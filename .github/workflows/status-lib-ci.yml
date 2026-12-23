@@ -5,14 +5,6 @@ name: Status library CI
 
 on:
   pull_request:
-    paths:
-      - src/NuGet.Services.Status/**
-      - tests/NuGet.Services.Status.Tests/**
-      - Directory.Packages.props
-      - Directory.Build.targets
-      - global.json
-      - NuGet.config
-      - .github/workflows/status-lib-ci.yml
   push:
     branches: [main]
     paths:
