@@ -24,7 +24,7 @@
 param(
     [switch]$DryRun,
     [switch]$Assess,
-    [string]$Repo = 'spboyer/nuget-gallery-aw-demo'
+    [string]$Repo = 'bartr/nuget-gallery-aw-demo'
 )
 
 $ErrorActionPreference = 'Stop'
