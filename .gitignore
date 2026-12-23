@@ -430,6 +430,9 @@ tests/NuGetGallery.FunctionalTests/settings.CI.json
 # Aspire-generated copy with absolute paths (never commit)
 .vs/config/applicationhost.aspire.config
 
+# Local modernization output; commit the reviewed copy in aw-demo/assessment.
+/.github/upgrades/assessments/
+
 
 # NuGetGallery Specific Ignores
 src/NuGetGallery/App_Data/*

@@ -9,7 +9,7 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "repo": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$", "description": "owner/repo to display. Defaults to spboyer/nuget-gallery-aw-demo." }
+          "repo": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$", "description": "owner/repo to display. Defaults to the repository configured during setup." }
         },
         "additionalProperties": false
       },

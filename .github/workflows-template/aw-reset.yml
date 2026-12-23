@@ -103,7 +103,7 @@ jobs:
           ADMIN_TOKEN: ${{ secrets.AW_RESET_ADMIN_TOKEN }}
         with:
           script: |
-            const EXPECTED_REPO = "bartr/nuget-gallery-aw-demo";
+            const EXPECTED_REPO = "UNCONFIGURED_FACTORY_REPOSITORY";
             const DEMO_LABEL = "aw-demo";
             const ARCHIVED_LABEL = "aw-demo-archived";
             const STATE_LABELS = [DEMO_LABEL, "aw:queued", "aw:pr-opened", "aw:blocked"];

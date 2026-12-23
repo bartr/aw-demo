@@ -1,5 +1,8 @@
 # Adopt the Agentic Workflow Factory on your repository
 
+For a new repository created from this template, use [`swf.md`](../swf.md)
+instead. The workflows are inactive until that guide's activation step.
+
 A one-page checklist to run the factory (assessment → intake → parallel
 workers → stacked PRs → CI) on your own .NET repository. Values in
 `.github/aw-factory.json` and this page match this demo; change them for your
@@ -25,7 +28,6 @@ repository.
 | `.github/extensions/aw-factory/` | The Agentic Workflow Factory canvas (Copilot app) |
 | `.github/aw-factory.json` | Repo-specific values (below) |
 | `aw-demo/assessment/` | Your assessment output (step 4) |
-| `aw-demo/scripts/restart-demo.ps1` | Optional local reset/restart script |
 
 Your build-and-test workflow replaces `status-lib-ci.yml`.
 
@@ -41,7 +43,7 @@ Your build-and-test workflow replaces `status-lib-ci.yml`.
 | Max stack parts | 4 | `aw-factory.json` `maxParts`; `create-pull-request.max` in `aw-worker.md` |
 | Intake AIC caps | 10 per run, 100 per day | `max-ai-credits`, `max-daily-ai-credits` in `aw-intake.md` |
 | Worker AIC cap | 60 per run (the daily cap is skipped for dispatched runs) | `max-ai-credits` in `aw-worker.md` |
-| Repository guard | `spboyer/nuget-gallery-aw-demo` | `EXPECTED_REPO` in `aw-reset.yml` |
+| Repository guard | New repository's `owner/repo` | `EXPECTED_REPO` in `aw-reset.yml` |
 | Canvas labels, workflow names, paths | as in this repo | `aw-factory.json` `canvas` |
 
 Then compile: `gh aw compile` (commit both the `.md` and `.lock.yml` files).
@@ -74,7 +76,7 @@ for l in aw-demo aw-demo-archived aw:queued aw:pr-opened aw:blocked; do gh label
 | `GH_AW_CI_TRIGGER_TOKEN` | Yes | Fine-grained PAT (or GitHub App token) with **Contents: Read and write** on this repository only. Without it, agent PRs don't start CI. |
 | `AW_RESET_ADMIN_TOKEN` | Optional | Token for a repository admin. Lets reset delete demo issues instead of closing them. |
 
-`gh aw secrets set <NAME> -R <owner>/<repo>`. A GitHub App installation token
+`gh aw secrets set <NAME> --repo <owner>/<repo>`. A GitHub App installation token
 can replace either PAT; prefer it for organizations.
 
 ## 7. Repository settings
@@ -85,8 +87,7 @@ can replace either PAT; prefer it for organizations.
 - Branch protection on `main`: require your build-and-test check and
   **`PR size`** (exact name). `PR size` only checks agent PRs (head branch
   `modernize/*` or author `github-actions[bot]`); on maintainer PRs it is
-  skipped, and a skipped required check counts as passing. The demo doesn't
-  make either check required; customer repositories should.
+  skipped, and a skipped required check counts as passing.
 - Do not enable auto-merge for agent PRs; a person reviews every PR. PRs that
   touch protected files such as `Directory.Packages.props` are flagged for
   review by gh-aw.

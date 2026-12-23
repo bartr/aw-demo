@@ -9,7 +9,7 @@ the confirmed **Reset demo…** action.
 It runs in two places from the same code:
 
 - **Copilot app canvas** `aw-factory` (`extension.mjs`), with an optional
-  `repo` input (`owner/repo`, default `spboyer/nuget-gallery-aw-demo`).
+  `repo` input (`owner/repo`, default configured during template setup).
 - **Standalone preview** (`preview.mjs`) in any browser, for screenshots and
   customer demos.
 

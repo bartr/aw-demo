@@ -1,5 +1,9 @@
 # Agentic Workflow Factory: hello-world demo
 
+For Ubuntu/WSL template setup, including assessment generation and workflow
+activation, follow [`swf.md`](../swf.md). Workflow paths below apply after
+activation; the template does not include an assessment.
+
 The story: a modernization assessment becomes at most three issues. Intake
 then starts one worker per issue, and the workers run in parallel, each
 opening one tested pull request.
@@ -21,7 +25,7 @@ flowchart LR
 | Intake workflow | `.github/workflows/aw-intake.md` |
 | Worker workflow | `.github/workflows/aw-worker.md` |
 | Validation | `.github/workflows/status-lib-ci.yml` and `.github/workflows/pr-size.yml` |
-| Reset | `.github/workflows/aw-reset.yml` and `aw-demo/scripts/restart-demo.ps1` |
+| Reset | `.github/workflows/aw-reset.yml` |
 | Data contract | `aw-demo/CONTRACT.md` (labels, marker, run names, branches) |
 | Config | `.github/aw-factory.json` (line budget, WIP, scope, caps, canvas values) |
 | Adopt on your repo | `aw-demo/ADOPT.md` (one-page checklist) |
@@ -29,14 +33,8 @@ flowchart LR
 
 ## One-time setup
 
-1. Repository secrets, set with `gh aw secrets set <NAME> -R spboyer/nuget-gallery-aw-demo`:
-   - `COPILOT_GITHUB_TOKEN`: fine-grained PAT with the Copilot Requests
-     permission. This drives the agent engine; personal repositories can't
-     use `copilot-requests: write`.
-   - `GH_AW_CI_TRIGGER_TOKEN`: fine-grained PAT with Contents: Read and write
-     on this repository only. Without it, agent-created PRs don't start CI.
-2. Labels: `aw-demo`, `aw:queued`, `aw:pr-opened`, `aw:blocked`. These
-   already exist.
+Set the repository secrets, labels, and permissions as described in
+[`swf.md`](../swf.md).
 
 ## Run the demo
 
@@ -109,13 +107,6 @@ Each run lists every change in its run summary.
 | Preview the reset (default) | `gh workflow run aw-reset.yml -f dry_run=true` |
 | Reset | `gh workflow run aw-reset.yml -f dry_run=false` |
 | Reset, then rerun assessment and intake | `gh workflow run aw-reset.yml -f dry_run=false -f restart_intake=true` |
-| Reset, regenerate the assessment, then rerun intake | `./aw-demo/scripts/restart-demo.ps1 -Assess` |
-
-`restart-demo.ps1` waits for the reset to finish before going on. With
-`-Assess`, it regenerates the assessment locally with GitHub Copilot
-modernization. The assessment workflow publishes it from `main`, so if the result
-differs from the committed copy, the script stops and asks you to commit it
-first. Add `-DryRun` to preview only.
 
 In the canvas, **Reset demo…** first previews the reset with a dry run and
 shows its plan, then dispatches the same workflow after you confirm; you can
