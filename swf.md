@@ -5,29 +5,61 @@ Status library and turn the findings into issues and pull requests. The
 template contains the Gallery source and factory workflows, but no assessment.
 The workflows are inactive until you rename their folder.
 
-These instructions use Ubuntu or WSL. The Status CI workflow runs on a
+These instructions use Ubuntu 24.04 or later, including WSL. The Status CI workflow runs on a
 Windows GitHub-hosted runner because its existing tests target .NET Framework.
 No update runs until you explicitly start a factory cycle.
 
-## 1. Prerequisites
+## 1. Install the tools
 
-- Git, GitHub CLI (`gh`), and a GitHub account with Copilot and permission to
-  administer the new repository.
-- A .NET 10 SDK selected by `global.json`. See
-  [Install .NET on Ubuntu](https://learn.microsoft.com/dotnet/core/install/linux-ubuntu).
-- [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
+- A GitHub account with Copilot and permission to administer the new repository.
 - GitHub Actions enabled and billing available for the new repository.
+
+Install or update Git, GitHub CLI, the .NET 10 SDK, and curl:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git gh dotnet-sdk-10.0 curl
+git --version
+gh --version
+dotnet --list-sdks
+```
+
+Use GitHub CLI 2.45.0 or later; if your Ubuntu feed provides an older version,
+use the [official GitHub CLI installation instructions](https://github.com/cli/cli/blob/trunk/docs/install_linux.md).
+See
+[Install .NET on Ubuntu](https://learn.microsoft.com/dotnet/core/install/linux-ubuntu)
+for supported versions and package-feed guidance.
 
 Run `gh auth status`. `GH_TOKEN` and `GITHUB_TOKEN` override the stored CLI
 login; unset or replace invalid values and use `gh auth login` if needed. A
 credential in Git's credential store is not automatically used by `gh`.
 
-Install the workflow extension and modernization plugin:
+Check for [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
+and install it for the current user only if it is missing:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+if command -v copilot >/dev/null 2>&1; then
+  copilot --version
+else
+  (set -o pipefail; curl -fsSL https://gh.io/copilot-install | bash) && copilot --version
+fi
+```
+
+Add the `export PATH` line to your shell startup file to keep it for future
+sessions. Run `copilot` and use `/login` if you are not already authenticated.
+
+Install the workflow extension and modernization plugin, then warm the MCP
+servers' package caches. The servers wait for standard input, so redirect it
+to make the commands exit after startup. A cold download may take over a
+minute.
 
 ```bash
 gh extension install github/gh-aw --pin v1.4.8
 copilot plugin marketplace add microsoft/upgrade-agent-plugins
 copilot plugin install upgrade-agent@upgrade-agent-plugins
+dnx Microsoft.GitHubCopilot.Upgrade.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
+dnx Microsoft.GitHubCopilot.Upgrade.DotNet.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
 ```
 
 ## 2. Create and clone a repository
@@ -44,15 +76,6 @@ targets `src/NuGet.Services.Status` and its tests; its factory scope, CI, and
 limits are already configured for those projects.
 
 ## 3. Generate the assessment
-
-Warm the MCP servers' package caches. They wait for standard input, so redirect
-it to make the commands exit after startup. A cold download may take over a
-minute.
-
-```bash
-dnx Microsoft.GitHubCopilot.Upgrade.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
-dnx Microsoft.GitHubCopilot.Upgrade.DotNet.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
-```
 
 Run the assessment only; this does not start the factory:
 
