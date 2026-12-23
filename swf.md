@@ -34,6 +34,19 @@ Run `gh auth status`. `GH_TOKEN` and `GITHUB_TOKEN` override the stored CLI
 login; unset or replace invalid values and use `gh auth login` if needed. A
 credential in Git's credential store is not automatically used by `gh`.
 
+To sign in and check the stored login without changing token environment
+variables, run:
+
+```bash
+env -u GH_TOKEN -u GITHUB_TOKEN gh auth login
+env -u GH_TOKEN -u GITHUB_TOKEN gh auth status
+```
+
+In a remote SSH session, choose the browser login and complete the sign-in
+on your local machine. The canvas also needs a valid `gh` login on the remote
+machine; an invalid inherited token can override that login. For other `gh`
+commands, either use the `env -u` prefix above or correct the environment.
+
 Check for [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
 and install it for the current user only if it is missing:
 
@@ -143,6 +156,29 @@ Do not put token values in command arguments, committed files, or chat.
 `gh secret list --repo "$REPO"` verifies secret names, not values or
 permissions. If intake reports an invalid Copilot token, set it again.
 
+If `COPILOT_GITHUB_TOKEN` and `GITHUB_TOKEN` are already exported locally, the
+following sets the two required repository secrets without putting their
+values in command arguments. It uses the stored `gh` login for administration,
+so first complete the login in step 1. The `GITHUB_TOKEN` value must have the
+Contents permission described above; it is not the automatic Actions token.
+Turn off shell tracing (`set +x`) before running:
+
+```bash
+if [ -n "${COPILOT_GITHUB_TOKEN:-}" ] && [ -n "${GITHUB_TOKEN:-}" ]; then
+  printf '%s' "$COPILOT_GITHUB_TOKEN" |
+    env -u GH_TOKEN -u GITHUB_TOKEN gh secret set COPILOT_GITHUB_TOKEN --repo "$REPO" &&
+  printf '%s' "$GITHUB_TOKEN" |
+    env -u GH_TOKEN -u GITHUB_TOKEN gh secret set GH_AW_CI_TRIGGER_TOKEN --repo "$REPO"
+else
+  echo "Export COPILOT_GITHUB_TOKEN and GITHUB_TOKEN first." >&2
+fi
+```
+
+The two tokens serve different purposes and may need different permissions.
+If either update fails, resolve the error before continuing. Check the names
+using `env -u GH_TOKEN -u GITHUB_TOKEN gh secret list --repo "$REPO"`; this
+does not verify token values or permissions.
+
 In repository settings:
 
 1. Enable **Allow GitHub Actions to create and approve pull requests**.
@@ -170,3 +206,25 @@ Intake creates up to three issues; workers may create pull requests or stacks.
 Review and merge stack parts in order. Reset can close labeled issues and PRs,
 delete their branches and assessment artifacts, and cancel factory runs; its
 dry run previews those actions.
+
+## 7. View the factory canvas
+
+Ask Copilot to open the **Agentic Workflow Factory** canvas. It reads the live
+GitHub state and shows the assessment, intake, workers, pull requests, and CI.
+If it reports authentication errors, check the remote machine's `gh` login as
+described in step 1.
+
+When using VS Code Remote - SSH, the canvas panel may not be visible locally.
+Ask Copilot for the canvas's current loopback URL, open VS Code's **Ports** tab,
+and forward the port from that URL (the port can change each time the canvas
+starts). Open the forwarded local address shown in the tab. Keep the port
+private: the canvas can dispatch a confirmed reset as well as read data.
+
+Alternatively, with Node.js installed, run the standalone view on the remote
+machine and forward port `4317` in the same way:
+
+```bash
+node .github/extensions/aw-factory/preview.mjs --repo "$REPO"
+```
+
+Keep that terminal running while viewing the dashboard; press Ctrl+C to stop it.
