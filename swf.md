@@ -179,9 +179,12 @@ If either update fails, resolve the error before continuing. Check the names
 using `env -u GH_TOKEN -u GITHUB_TOKEN gh secret list --repo "$REPO"`; this
 does not verify token values or permissions.
 
-In repository settings:
+Before starting a cycle, configure repository settings:
 
-1. Enable **Allow GitHub Actions to create and approve pull requests**.
+1. Open **Settings → Actions → General → Workflow permissions**, enable
+   **Allow GitHub Actions to create and approve pull requests**, and save.
+   If the setting is unavailable, ask the organization administrator to
+   allow it. Without this permission, workers cannot open pull requests.
 2. Protect `main` with the required checks **Build and test NuGet.Services.Status**
    and **PR size**. The build workflow runs on every pull request so an
    unrelated PR is not blocked by a path-filtered required check.
@@ -206,6 +209,13 @@ Intake creates up to three issues; workers may create pull requests or stacks.
 Review and merge stack parts in order. Reset can close labeled issues and PRs,
 delete their branches and assessment artifacts, and cancel factory runs; its
 dry run previews those actions.
+
+If a worker finishes without a pull request, inspect its Actions log and any
+fallback issue. When PR creation is denied, the worker may have pushed its
+branch and created a fallback issue with a **Create the pull request** link.
+After enabling the permission, review the branch and use that link; rerunning
+the worker is not necessary. A successful run or `aw:pr-opened` label alone
+does not guarantee a PR was created.
 
 ## 7. View the factory canvas
 
