@@ -69,17 +69,17 @@ The modernization tool, not an agent, decides the findings. You run it once on y
 	copilot plugin install upgrade-agent@upgrade-agent-plugins
 	```
 
-2. Download the tool's MCP servers before the run. A cold download took 77 seconds on the demo, and the MCP handshake times out after 60 seconds.
+2. Download the tool's MCP servers before the run. A cold download took 77 seconds on the demo, and the MCP handshake times out after 60 seconds. These commands start MCP servers, which wait for standard input; on Ubuntu, redirect input from `/dev/null` so they exit after the download.
+
+	```bash
+	dnx Microsoft.GitHubCopilot.Upgrade.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
+	dnx Microsoft.GitHubCopilot.Upgrade.DotNet.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
+	```
+
+3. Run the assessment stage only. This example uses the demo projects; replace them with your chosen projects when assessing another repository.
 
 	```
-	dnx Microsoft.GitHubCopilot.Upgrade.Mcp@1.1.946 --yes --ignore-failed-sources
-	dnx Microsoft.GitHubCopilot.Upgrade.DotNet.Mcp@1.1.946 --yes --ignore-failed-sources
-	```
-
-3. Run the assessment stage only. Name the projects and the target framework in the prompt.
-
-	```
-	copilot --agent=upgrade-agent:upgrade --allow-all-tools --no-ask-user -p "Upgrade <test project> and its project reference <library project> to .NET 10. Scope is ONLY those two projects. Run the ASSESSMENT stage only. Run unattended."
+	copilot --agent=upgrade-agent:upgrade --allow-all-tools --no-ask-user -p "Upgrade tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj and its project reference src/NuGet.Services.Status/NuGet.Services.Status.csproj to .NET 10. Scope is ONLY those two projects. Run the ASSESSMENT stage only. Run unattended."
 	```
 
 	On the demo, this run took 30 minutes and used 30 AI credits (AIC).

@@ -8,6 +8,8 @@
 | MicroBuild.Core | 0.3.0 |  | [NuGet.Services.Status.csproj](../projects/NuGet.Services.Status.md)<br/>[NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md) | ✅Compatible |
 | Microsoft.Build.Tasks.Git | 8.0.0 |  | [NuGet.Services.Status.csproj](../projects/NuGet.Services.Status.md)<br/>[NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md) | ✅Compatible |
 | Microsoft.CodeAnalysis.NetAnalyzers | 8.0.0 |  | [NuGet.Services.Status.csproj](../projects/NuGet.Services.Status.md)<br/>[NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md) | ✅Compatible |
+| Microsoft.NETFramework.ReferenceAssemblies | 1.0.3 |  | [NuGet.Services.Status.csproj](../projects/NuGet.Services.Status.md)<br/>[NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md) | ⚠️NuGet package is incompatible |
+| Microsoft.NETFramework.ReferenceAssemblies.net472 | 1.0.3 |  | [NuGet.Services.Status.csproj](../projects/NuGet.Services.Status.md)<br/>[NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md) | ✅Compatible |
 | Microsoft.SourceLink.Common | 8.0.0 |  | [NuGet.Services.Status.csproj](../projects/NuGet.Services.Status.md)<br/>[NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md) | ✅Compatible |
 | Microsoft.SourceLink.GitHub | 8.0.0 |  | [NuGet.Services.Status.csproj](../projects/NuGet.Services.Status.md)<br/>[NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md) | ✅Compatible |
 | Microsoft.TestPlatform.ObjectModel | 17.10.0 |  | [NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md) | ✅Compatible |

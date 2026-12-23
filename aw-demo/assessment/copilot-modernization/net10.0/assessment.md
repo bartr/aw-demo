@@ -27,11 +27,11 @@ Detailed findings live alongside this file in `assessment/`. This page is the in
 | Metric | Count | Status |
 | :--- | :---: | :--- |
 | Total Projects | 2 | All require upgrade |
-| Total NuGet Packages | 22 | 2 need upgrade |
+| Total NuGet Packages | 24 | 3 need upgrade |
 | Total Code Files | 13 |  |
 | Total Code Files with Incidents | 2 |  |
 | Total Lines of Code | 1024 |  |
-| Total Number of Issues | 4 |  |
+| Total Number of Issues | 6 |  |
 | Proposed Target Framework | net10.0, net472;netstandard2.0;net10.0 |  |
 | Estimated LOC to modify | 0+ | at least 0.0% of codebase |
 
@@ -39,17 +39,17 @@ Detailed findings live alongside this file in `assessment/`. This page is the in
 
 | Project | Target Framework | Difficulty | Test Coverage | Package Issues | API Issues | Binding Issues | Est. LOC Impact | Description |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| [src\NuGet.Services.Status\NuGet.Services.Status.csproj](assessment/projects/NuGet.Services.Status.md) | net472;netstandard2.0 | 🟢 Low | — | 1 | 0 | 0 |  | ClassLibrary, Sdk Style = True |
-| [tests\NuGet.Services.Status.Tests\NuGet.Services.Status.Tests.csproj](assessment/projects/NuGet.Services.Status.Tests.md) | net472 | 🟢 Low | — | 1 | 0 | 0 |  | ClassLibrary, Sdk Style = True |
+| [src/NuGet.Services.Status/NuGet.Services.Status.csproj](assessment/projects/NuGet.Services.Status.md) | net472;netstandard2.0 | 🟢 Low | — | 2 | 0 | 0 |  | ClassLibrary, Sdk Style = True |
+| [tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj](assessment/projects/NuGet.Services.Status.Tests.md) | net472 | 🟢 Low | — | 2 | 0 | 0 |  | ClassLibrary, Sdk Style = True |
 
 ### Package Compatibility
 
 | Status | Count | Percentage |
 | :--- | :---: | :---: |
-| ✅ Compatible | 20 | 90.9% |
-| ⚠️ Incompatible | 1 | 4.5% |
-| 🔄 Upgrade Recommended | 1 | 4.5% |
-| ***Total NuGet Packages*** | ***22*** | ***100%*** |
+| ✅ Compatible | 21 | 87.5% |
+| ⚠️ Incompatible | 2 | 8.3% |
+| 🔄 Upgrade Recommended | 1 | 4.2% |
+| ***Total NuGet Packages*** | ***24*** | ***100%*** |
 
 ### API Compatibility
 
@@ -83,7 +83,7 @@ The table above is the top 10. See [the complete list](assessment/api-issues/mos
 
 ### Project Details
 
-- [src\NuGet.Services.Status\NuGet.Services.Status.csproj](assessment/projects/NuGet.Services.Status.md)
-- [tests\NuGet.Services.Status.Tests\NuGet.Services.Status.Tests.csproj](assessment/projects/NuGet.Services.Status.Tests.md)
+- [src/NuGet.Services.Status/NuGet.Services.Status.csproj](assessment/projects/NuGet.Services.Status.md)
+- [tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj](assessment/projects/NuGet.Services.Status.Tests.md)
 
 

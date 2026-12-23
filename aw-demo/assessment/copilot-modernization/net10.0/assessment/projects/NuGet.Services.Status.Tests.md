@@ -1,4 +1,4 @@
-# tests\NuGet.Services.Status.Tests\NuGet.Services.Status.Tests.csproj
+# tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj
 
 [← Back to the assessment index](../../assessment.md)
 
@@ -8,18 +8,12 @@
 - **Proposed Target Framework:** net10.0
 - **SDK-style**: True
 - **Project Kind:** ClassLibrary
-- **Dependencies**: 1
+- **Dependencies**: 0
 - **Dependants**: 0
 - **Number of Files**: 13
 - **Number of Files with Incidents**: 1
 - **Lines of Code**: 1024
 - **Estimated LOC to modify**: 0+ (at least 0.0% of the project)
-
-## Related Projects
-
-**Depends on (1)** — projects this one references:
-
-- [src\NuGet.Services.Status\NuGet.Services.Status.csproj](../projects/NuGet.Services.Status.md)
 
 ## Dependency Graph
 
@@ -33,11 +27,6 @@ flowchart TB
         MAIN["<b>📦&nbsp;NuGet.Services.Status.Tests.csproj</b><br/><small>net472</small>"]
         click MAIN "../projects/NuGet.Services.Status.Tests.md"
     end
-    subgraph downstream["Dependencies (1)"]
-        P2["<b>📦&nbsp;NuGet.Services.Status.csproj</b><br/><small>net472;netstandard2.0</small>"]
-        click P2 "../projects/NuGet.Services.Status.md"
-    end
-    MAIN --> P2
 
 ```
 
@@ -55,6 +44,7 @@ flowchart TB
 
 | Package | Current Version | Suggested Version | Severity | Issue |
 | :--- | :---: | :---: | :---: | :--- |
+| Microsoft.NETFramework.ReferenceAssemblies | 1.0.3 | — | 🔴 Mandatory | NuGet package is incompatible |
 | xunit | 2.9.0 | — | 🔵 Optional | NuGet package is deprecated |
 
 Every project affected by these packages, and the versions the repository settles on: [aggregate NuGet packages](../nuget/aggregate-packages.md).

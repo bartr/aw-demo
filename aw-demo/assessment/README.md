@@ -4,7 +4,7 @@
 
 `copilot-modernization/net10.0/` is the unmodified output of **GitHub Copilot
 modernization**: the `upgrade-agent` Copilot CLI plugin v1.1.946
-(`microsoft/upgrade-agent-plugins`). It was run unattended on 2026-12-16 with:
+(`microsoft/upgrade-agent-plugins`). It was run unattended on 2026-12-23 with:
 
 ```
 copilot --agent=upgrade-agent:upgrade --allow-all-tools --no-ask-user -p "<assess-only prompt>"
@@ -13,9 +13,8 @@ copilot --agent=upgrade-agent:upgrade --allow-all-tools --no-ask-user -p "<asses
 Scope: `src/NuGet.Services.Status` and `tests/NuGet.Services.Status.Tests`.
 Target: .NET 10.
 
-One edit was made: absolute local machine paths in two project detail pages
-were rewritten as repository-relative paths, because this repository is
-public. No findings, counts, or headings were changed.
+The copied report uses repository-relative project paths. No findings, counts,
+or headings were changed.
 
 The intake workflow uses only these files:
 

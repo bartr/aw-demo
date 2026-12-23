@@ -1,6 +1,6 @@
 {
   "packageGovernance": {
-    "totalDistinctPackages": 22,
+    "totalDistinctPackages": 24,
     "totalVersionDriftInstances": 0,
     "targetFramework": "net10.0",
     "packages": [
@@ -67,6 +67,42 @@
         "versions": [
           {
             "version": "8.0.0",
+            "projects": [
+              "NuGet.Services.Status",
+              "NuGet.Services.Status.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.NETFramework.ReferenceAssemblies",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.0.3",
+        "isCompatible": false,
+        "description": "NuGet package is incompatible",
+        "versions": [
+          {
+            "version": "1.0.3",
+            "projects": [
+              "NuGet.Services.Status",
+              "NuGet.Services.Status.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.NETFramework.ReferenceAssemblies.net472",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.0.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.0.3",
             "projects": [
               "NuGet.Services.Status",
               "NuGet.Services.Status.Tests"
@@ -393,7 +429,7 @@
   "projects": [
     {
       "name": "NuGet.Services.Status",
-      "path": "src\\NuGet.Services.Status\\NuGet.Services.Status.csproj",
+      "path": "src/NuGet.Services.Status/NuGet.Services.Status.csproj",
       "isSdk": true,
       "currentFrameworks": [
         "net472",
@@ -446,6 +482,29 @@
             "recommendedVersion": ""
           },
           {
+            "name": "Microsoft.NETFramework.ReferenceAssemblies",
+            "version": "1.0.3",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "NuGet package is incompatible",
+            "compatibility": "newVersionNeeded",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.NETFramework.ReferenceAssemblies.net472",
+            "version": "1.0.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.NETFramework.ReferenceAssemblies \u003E Microsoft.NETFramework.ReferenceAssemblies.net472"
+            ]
+          },
+          {
             "name": "Microsoft.SourceLink.Common",
             "version": "8.0.0",
             "isTransitive": true,
@@ -481,7 +540,7 @@
             "isImplicit": false,
             "definedIn": [
               {
-                "path": "src\\NuGet.Services.Status\\NuGet.Services.Status.csproj"
+                "path": "src/NuGet.Services.Status/NuGet.Services.Status.csproj"
               }
             ],
             "description": "NuGet package upgrade is recommended",
@@ -525,22 +584,22 @@
           "isLocal": true
         },
         {
-          "path": "build\\sign.targets",
+          "path": "build/sign.targets",
           "isLocal": true
         },
         {
-          "path": "build\\sign.microbuild.targets",
+          "path": "build/sign.microbuild.targets",
           "isLocal": true
         },
         {
-          "path": "build\\FindDuplicateFiles.targets",
+          "path": "build/FindDuplicateFiles.targets",
           "isLocal": true
         }
       ]
     },
     {
       "name": "NuGet.Services.Status.Tests",
-      "path": "tests\\NuGet.Services.Status.Tests\\NuGet.Services.Status.Tests.csproj",
+      "path": "tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj",
       "isSdk": true,
       "currentFrameworks": [
         "net472"
@@ -605,6 +664,29 @@
             "recommendedVersion": ""
           },
           {
+            "name": "Microsoft.NETFramework.ReferenceAssemblies",
+            "version": "1.0.3",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "NuGet package is incompatible",
+            "compatibility": "newVersionNeeded",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.NETFramework.ReferenceAssemblies.net472",
+            "version": "1.0.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.NETFramework.ReferenceAssemblies \u003E Microsoft.NETFramework.ReferenceAssemblies.net472"
+            ]
+          },
+          {
             "name": "Microsoft.SourceLink.Common",
             "version": "8.0.0",
             "isTransitive": true,
@@ -653,7 +735,7 @@
             "isImplicit": false,
             "definedIn": [
               {
-                "path": "tests\\NuGet.Services.Status.Tests\\NuGet.Services.Status.Tests.csproj"
+                "path": "tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj"
               }
             ],
             "description": "",
@@ -751,7 +833,7 @@
             "isImplicit": false,
             "definedIn": [
               {
-                "path": "tests\\NuGet.Services.Status.Tests\\NuGet.Services.Status.Tests.csproj"
+                "path": "tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj"
               }
             ],
             "description": "NuGet package is deprecated",
@@ -844,7 +926,7 @@
             "isImplicit": false,
             "definedIn": [
               {
-                "path": "tests\\NuGet.Services.Status.Tests\\NuGet.Services.Status.Tests.csproj"
+                "path": "tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj"
               }
             ],
             "description": "",
@@ -876,6 +958,12 @@
             "version": "",
             "isTransitive": true,
             "compatibility": "valid"
+          },
+          {
+            "name": "mscorlib",
+            "version": "",
+            "isTransitive": true,
+            "compatibility": "valid"
           }
         ],
         "projectReferences": [
@@ -884,10 +972,9 @@
             "isTransitive": false,
             "definedIn": [
               {
-                "path": "tests\\NuGet.Services.Status.Tests\\NuGet.Services.Status.Tests.csproj"
+                "path": "tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj"
               }
             ],
-            "referencedProjectPath": "src\\NuGet.Services.Status\\NuGet.Services.Status.csproj",
             "compatibility": "valid"
           }
         ],
@@ -907,15 +994,15 @@
           "isLocal": true
         },
         {
-          "path": "build\\sign.targets",
+          "path": "build/sign.targets",
           "isLocal": true
         },
         {
-          "path": "build\\sign.microbuild.targets",
+          "path": "build/sign.microbuild.targets",
           "isLocal": true
         },
         {
-          "path": "build\\FindDuplicateFiles.targets",
+          "path": "build/FindDuplicateFiles.targets",
           "isLocal": true
         }
       ]
