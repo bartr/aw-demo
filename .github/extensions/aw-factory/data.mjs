@@ -12,7 +12,7 @@ import {
     mergeConfig, parseResetPlan, slimAudit, slimLogsRecord, toolRecommendation,
 } from "./model.mjs";
 
-export const DEFAULT_REPO = "UNCONFIGURED_FACTORY_REPOSITORY";
+export const DEFAULT_REPO = "bartr/nuget-gallery-aw-demo";
 const CONFIG_PATH = ".github/aw-factory.json";
 // This API version returns the dispatched run's ID.
 const DISPATCH_API_VERSION = "2026-03-10";
