@@ -126,10 +126,10 @@ Confirm the guard and canvas default now name your repository. Review the
 assessment and changes, then commit and push them:
 
 ```bash
-git add -A -- .github aw-demo/assessment
+git add .
 git diff --cached --check
 git commit -m "Configure agentic workflow factory"
-git push origin HEAD
+git push
 ```
 
 ## 5. Configure GitHub
