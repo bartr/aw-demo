@@ -1,9 +1,10 @@
 # Agentic Workflow Factory template
 
-Create a repository from this template to assess the included NuGet Gallery
-Status library and turn the findings into issues and pull requests. The
-template contains the Gallery source and factory workflows, but no assessment.
-The workflows are inactive until you rename their folder.
+Use the GitHub template repository `bartr/nuget-gallery-aw-demo` to turn the
+committed assessment of the NuGet Gallery Status library into issues and pull
+requests. It already includes the reviewed assessment and active factory
+workflows. New repositories need their own reset guard, canvas default, and
+GitHub settings before a cycle can run.
 
 These instructions use Ubuntu 24.04 or later, including WSL. The Status CI workflow runs on a
 Windows GitHub-hosted runner because its existing tests target .NET Framework.
@@ -14,21 +15,19 @@ No update runs until you explicitly start a factory cycle.
 - A GitHub account with Copilot and permission to administer the new repository.
 - GitHub Actions enabled and billing available for the new repository.
 
-Install or update Git, GitHub CLI, the .NET 10 SDK, and curl:
+Install or update Git, GitHub CLI, and curl:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y git gh dotnet-sdk-10.0 curl
+sudo apt-get install -y git gh curl
 git --version
 gh --version
-dotnet --list-sdks
 ```
 
 Use GitHub CLI 2.45.0 or later; if your Ubuntu feed provides an older version,
 use the [official GitHub CLI installation instructions](https://github.com/cli/cli/blob/trunk/docs/install_linux.md).
-See
-[Install .NET on Ubuntu](https://learn.microsoft.com/dotnet/core/install/linux-ubuntu)
-for supported versions and package-feed guidance.
+Install a .NET SDK separately only if you plan to run local .NET tests; the
+included Status CI workflow runs on Windows.
 
 Run `gh auth status`. `GH_TOKEN` and `GITHUB_TOKEN` override the stored CLI
 login; unset or replace invalid values and use `gh auth login` if needed. A
@@ -47,32 +46,10 @@ on your local machine. The canvas also needs a valid `gh` login on the remote
 machine; an invalid inherited token can override that login. For other `gh`
 commands, either use the `env -u` prefix above or correct the environment.
 
-Check for [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
-and install it for the current user only if it is missing:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-if command -v copilot >/dev/null 2>&1; then
-  copilot --version
-else
-  (set -o pipefail; curl -fsSL https://gh.io/copilot-install | bash) && copilot --version
-fi
-```
-
-Add the `export PATH` line to your shell startup file to keep it for future
-sessions. Run `copilot` and use `/login` if you are not already authenticated.
-
-Install the workflow extension and modernization plugin, then warm the MCP
-servers' package caches. The servers wait for standard input, so redirect it
-to make the commands exit after startup. A cold download may take over a
-minute.
+Install the workflow extension:
 
 ```bash
 gh extension install github/gh-aw --pin v1.4.8
-copilot plugin marketplace add microsoft/upgrade-agent-plugins
-copilot plugin install upgrade-agent@upgrade-agent-plugins
-dnx Microsoft.GitHubCopilot.Upgrade.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
-dnx Microsoft.GitHubCopilot.Upgrade.DotNet.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
 ```
 
 ## 2. Create and clone a repository
@@ -88,51 +65,35 @@ Keep the included license, notices, and upstream attribution. The template
 targets `src/NuGet.Services.Status` and its tests; its factory scope, CI, and
 limits are already configured for those projects.
 
-## 3. Generate the assessment
+## 3. Configure the new repository
 
-Run the assessment only; this does not start the factory:
-
-```bash
-copilot --agent=upgrade-agent:upgrade --allow-all-tools --no-ask-user -p "Upgrade tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj and its project reference src/NuGet.Services.Status/NuGet.Services.Status.csproj to .NET 10. Scope is ONLY those two projects. Run the ASSESSMENT stage only. Run unattended."
-```
-
-Review the output, including any local paths that should not be published.
-Copy it without changing findings, counts, or headings:
+The assessment and compiled workflows are already included in the template.
+Set the reset guard and canvas default to the new repository, then verify both:
 
 ```bash
-mkdir -p aw-demo/assessment/copilot-modernization/net10.0
-cp -a .github/upgrades/assessments/net10.0/. aw-demo/assessment/copilot-modernization/net10.0/
-```
-
-Replace machine-specific absolute paths in the copied report with
-repository-relative paths before committing a public report. The generated
-source under `.github/upgrades/assessments/` is ignored; the reviewed copy is
-the input to the factory.
-
-## 4. Activate and configure workflows
-
-Rename the folder, set the reset workflow's repository guard and canvas
-default to the new repository, then compile the agentic workflows:
-
-```bash
-mv .github/workflows-template .github/workflows
 REPO=$(gh repo view --json nameWithOwner --jq '.nameWithOwner | ascii_downcase') &&
   test -n "$REPO" &&
-  sed -i "s|UNCONFIGURED_FACTORY_REPOSITORY|$REPO|" .github/workflows/aw-reset.yml .github/extensions/aw-factory/data.mjs &&
-  gh aw compile
+  sed -i "s|bartr/nuget-gallery-aw-demo|$REPO|" .github/workflows/aw-reset.yml .github/extensions/aw-factory/data.mjs
 ```
 
-Confirm the guard and canvas default now name your repository. Review the
-assessment and changes, then commit and push them:
+Verify that both settings now name your repository:
+
+```bash
+grep -F "$REPO" .github/workflows/aw-reset.yml .github/extensions/aw-factory/data.mjs
+```
+
+The workflows are already active under `.github/workflows`; do not rename a
+workflow folder.
+Commit and push the repository-specific changes:
 
 ```bash
 git add .
 git diff --cached --check
-git commit -m "Configure agentic workflow factory"
+git commit -m "Configure agentic workflow factory for this repository"
 git push
 ```
 
-## 5. Configure GitHub
+## 4. Configure GitHub
 
 Create the labels (`aw-reset.yml` creates cycle labels):
 
@@ -190,7 +151,7 @@ Before starting a cycle, configure repository settings:
    unrelated PR is not blocked by a path-filtered required check.
 3. Leave auto-merge off; a person reviews every pull request.
 
-## 6. Preview or start a cycle
+## 5. Preview or start a cycle
 
 Preview without resetting anything:
 
@@ -217,7 +178,7 @@ After enabling the permission, review the branch and use that link; rerunning
 the worker is not necessary. A successful run or `aw:pr-opened` label alone
 does not guarantee a PR was created.
 
-## 7. View the factory canvas
+## 6. View the factory canvas
 
 Ask Copilot to open the **Agentic Workflow Factory** canvas. It reads the live
 GitHub state and shows the assessment, intake, workers, pull requests, and CI.
@@ -238,3 +199,58 @@ node .github/extensions/aw-factory/preview.mjs --repo "$REPO"
 ```
 
 Keep that terminal running while viewing the dashboard; press Ctrl+C to stop it.
+
+## Appendix: Completed template preparation
+
+These steps record how the assessment and workflows were prepared in
+`bartr/nuget-gallery-aw-demo`. They are complete in the template and do not
+need to be repeated when creating a repository from it.
+
+### A. Generate and review the assessment
+
+The assessment-generation setup documented for this template uses GitHub
+Copilot CLI with the `upgrade-agent` plugin and its .NET modernization MCP
+servers:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+if command -v copilot >/dev/null 2>&1; then
+  copilot --version
+else
+  (set -o pipefail; curl -fsSL https://gh.io/copilot-install | bash) && copilot --version
+fi
+copilot plugin marketplace add microsoft/upgrade-agent-plugins
+copilot plugin install upgrade-agent@upgrade-agent-plugins
+dnx Microsoft.GitHubCopilot.Upgrade.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
+dnx Microsoft.GitHubCopilot.Upgrade.DotNet.Mcp@1.1.946 --yes --ignore-failed-sources </dev/null
+```
+
+Install Copilot CLI for the current user if needed, add the `export PATH` line
+to your shell startup file, and authenticate with `/login`. Install .NET 10 to
+run the modernization MCP servers.
+
+The assessment was generated for only the Status test project and its
+`NuGet.Services.Status` project reference, targeting .NET 10:
+
+```bash
+copilot --agent=upgrade-agent:upgrade --allow-all-tools --no-ask-user -p "Upgrade tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj and its project reference src/NuGet.Services.Status/NuGet.Services.Status.csproj to .NET 10. Scope is ONLY those two projects. Run the ASSESSMENT stage only. Run unattended."
+```
+
+The generated output was reviewed and copied without changing findings,
+counts, or headings:
+
+```bash
+mkdir -p aw-demo/assessment/copilot-modernization/net10.0
+cp -a .github/upgrades/assessments/net10.0/. aw-demo/assessment/copilot-modernization/net10.0/
+```
+
+The reviewed copy is committed as the factory input. Machine-specific absolute
+paths were checked before publication; `.github/upgrades/assessments/` remains
+the ignored generated source.
+
+### B. Prepare the workflows
+
+The factory workflows are already active under `.github/workflows`, with their
+compiled workflow files committed. The source template's reset guard and
+canvas default name `bartr/nuget-gallery-aw-demo`; step 3 replaces those values
+for each repository created from the template.

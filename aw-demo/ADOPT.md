@@ -1,7 +1,8 @@
 # Adopt the Agentic Workflow Factory on your repository
 
 For a new repository created from this template, use [`swf.md`](../swf.md)
-instead. The workflows are inactive until that guide's activation step.
+instead. The workflows are already active; follow that guide to configure the
+new repository's reset guard, canvas default, and GitHub settings.
 
 A one-page checklist to run the factory (assessment → intake → parallel
 workers → stacked PRs → CI) on your own .NET repository. Values in

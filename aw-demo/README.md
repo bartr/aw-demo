@@ -1,8 +1,8 @@
 # Agentic Workflow Factory: hello-world demo
 
-For Ubuntu/WSL template setup, including assessment generation and workflow
-activation, follow [`swf.md`](../swf.md). Workflow paths below apply after
-activation; the template does not include an assessment.
+For Ubuntu/WSL setup of a repository created from the template, follow
+[`swf.md`](../swf.md). The template includes the reviewed assessment and active
+workflows; configure the new repository before starting a cycle.
 
 The story: a modernization assessment becomes at most three issues. Intake
 then starts one worker per issue, and the workers run in parallel, each
