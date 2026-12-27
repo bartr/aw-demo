@@ -182,7 +182,24 @@ fi
 The check is part of this QuickStart command, not the reset workflow or canvas
 preview; running those directly does not perform it.
 
-Only when ready to create issues and start workers, run:
+In GitHub, open **Actions → AW Demo: Reset**, select the dry run, and verify
+that it succeeded. Review its run summary to see what the reset would change.
+
+To start the cycle from the canvas:
+
+1. Ask Copilot to open the **Agentic Workflow Factory** canvas. With VS Code
+   Remote - SSH, if the panel is not visible locally, open the **Ports** tab,
+   forward port `4317`, and open the forwarded local address. Keep the port
+   private: the canvas can dispatch a confirmed reset.
+2. Select **Reset demo…**, then **Start a new cycle afterwards**.
+3. Select **Preview reset (dry run)** and review the plan. The canvas runs its
+   own dry run; it does not reuse the one above.
+4. When ready, select **Reset demo**. This applies the reset, then starts the
+   assessment, intake, and workers. A reset can close or delete demo items and
+   branches; the new cycle consumes AI credits.
+
+Alternatively, to start the cycle manually when ready to create issues and
+start workers, run:
 
 ```bash
 gh workflow run aw-reset.yml --repo "$REPO" -f dry_run=false -f restart_intake=true
