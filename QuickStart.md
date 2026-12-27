@@ -57,7 +57,7 @@ gh extension install github/gh-aw --pin v1.4.8
 Replace `OWNER/REPO` and `REPO` with the new repository's owner and name:
 
 ```bash
-gh repo create OWNER/REPO --template bartr/nuget-gallery-aw-demo --private --clone
+gh repo create OWNER/REPO --template bartr/aw-demo --private --clone
 cd REPO
 ```
 
