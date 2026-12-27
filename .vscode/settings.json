@@ -1,0 +1,9 @@
+{
+  "remote.autoForwardPorts": true,
+  "remote.portsAttributes": {
+    "4317": {
+      "label": "OTLP gRPC",
+      "onAutoForward": "notify"
+    }
+  }
+}
