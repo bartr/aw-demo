@@ -47,6 +47,7 @@ await joinSession({
                 let entry = servers.get(ctx.instanceId);
                 if (entry && entry.repo !== repo) {
                     await entry.close();
+                    servers.delete(ctx.instanceId);
                     entry = undefined;
                 }
                 if (!entry) {

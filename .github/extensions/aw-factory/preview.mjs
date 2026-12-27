@@ -12,14 +12,14 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { DEFAULT_REPO } from "./data.mjs";
-import { startServer } from "./server.mjs";
+import { DEFAULT_PORT, startServer } from "./server.mjs";
 
 const REPO_PATTERN = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
 
 const { values } = parseArgs({
     options: {
         repo: { type: "string", default: DEFAULT_REPO },
-        port: { type: "string", default: "4317" },
+        port: { type: "string", default: String(DEFAULT_PORT) },
         fixture: { type: "string" },
         help: { type: "boolean", short: "h", default: false },
     },
@@ -50,11 +50,14 @@ const instance = await startServer({ repo: values.repo, port, fixture });
 console.log(fixture
     ? `Agentic Workflow Factory preview (FIXTURE: ${fixture.label ?? values.fixture}) at ${instance.url}`
     : `Agentic Workflow Factory preview for ${values.repo} at ${instance.url}`);
-console.log("Loopback only. Press Ctrl+C to stop.");
-
-const stop = async () => {
-    await instance.close();
-    process.exit(0);
-};
-process.on("SIGINT", stop);
-process.on("SIGTERM", stop);
+if (instance.reused) {
+    console.log("Using an existing server; it remains available only while its owning process runs.");
+} else {
+    console.log("Loopback only. Press Ctrl+C to stop.");
+    const stop = async () => {
+        await instance.close();
+        process.exit(0);
+    };
+    process.on("SIGINT", stop);
+    process.on("SIGTERM", stop);
+}

@@ -200,6 +200,13 @@ Then open `http://127.0.0.1:4317/`. The server binds to `127.0.0.1` only and
 rejects other `Host` headers. The reset endpoint needs a per-process token
 that only the served page holds, plus an explicit confirmation.
 
+The Copilot canvas also defaults to port `4317`. A live server for the same
+repository is reused; a different repository, fixture, or unrecognized service
+on that port causes an error. Reuse does not transfer ownership: the server
+stops when its owning process exits or closes it. Stop it before switching
+repositories, or pass `--port` to the standalone preview to use another port.
+Fixture previews must use a separate port.
+
 ## Collection and caching
 
 `data.mjs` runs `gh` and caches results so refreshing respects rate limits:

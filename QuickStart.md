@@ -153,11 +153,34 @@ Before starting a cycle, configure repository settings:
 
 ## 5. Preview or start a cycle
 
-Preview without resetting anything:
+Check the PR-creation prerequisite, then preview without resetting anything.
+This check uses the current `gh` credential, which needs repository
+administration read access; it does not change repository settings.
 
 ```bash
-gh workflow run aw-reset.yml --repo "$REPO" -f dry_run=true
+if permission=$(gh api "repos/$REPO/actions/permissions/workflow" --jq '.can_approve_pull_request_reviews'); then
+  case "$permission" in
+    true)
+      echo "GitHub Actions can create pull requests."
+      gh workflow run aw-reset.yml --repo "$REPO" -f dry_run=true
+      ;;
+    false)
+      echo "Enable 'Allow GitHub Actions to create and approve pull requests' in Settings > Actions > General > Workflow permissions." >&2
+      false
+      ;;
+    *)
+      echo "Could not determine whether GitHub Actions can create pull requests; check repository settings." >&2
+      false
+      ;;
+  esac
+else
+  echo "Could not read workflow permissions; check gh authentication and repository administration access." >&2
+  false
+fi
 ```
+
+The check is part of this QuickStart command, not the reset workflow or canvas
+preview; running those directly does not perform it.
 
 Only when ready to create issues and start workers, run:
 
@@ -186,9 +209,8 @@ If it reports authentication errors, check the remote machine's `gh` login as
 described in step 1.
 
 When using VS Code Remote - SSH, the canvas panel may not be visible locally.
-Ask Copilot for the canvas's current loopback URL, open VS Code's **Ports** tab,
-and forward the port from that URL (the port can change each time the canvas
-starts). Open the forwarded local address shown in the tab. Keep the port
+Open VS Code's **Ports** tab and forward port `4317`. Open the forwarded local
+address shown in the tab. Keep the port
 private: the canvas can dispatch a confirmed reset as well as read data.
 
 Alternatively, with Node.js installed, run the standalone view on the remote

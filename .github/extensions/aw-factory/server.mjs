@@ -12,6 +12,9 @@ import { collectorFor } from "./data.mjs";
 import { buildRunDetail, buildState } from "./model.mjs";
 
 const HOST = "127.0.0.1";
+export const DEFAULT_PORT = 4317;
+const INSTANCE_PROTOCOL = 1;
+const localServers = new Map();
 const MAX_BODY_BYTES = 1024;
 const RESET_CONFIRMATION = "reset";
 const PREVIEW_MAX_AGE_MS = 30 * 60_000;
@@ -44,7 +47,50 @@ function json(res, status, value) {
     res.end(JSON.stringify(value));
 }
 
-export async function startServer({ repo, port = 0, fixture = null }) {
+function localHandle(entry, reused) {
+    entry.references++;
+    let closed = false;
+    return {
+        repo: entry.repo,
+        url: entry.url,
+        reused,
+        close: async () => {
+            if (closed) return;
+            closed = true;
+            if (--entry.references === 0) {
+                localServers.delete(entry.port);
+                await new Promise((resolve, reject) => entry.server.close((error) => error ? reject(error) : resolve()));
+            }
+        },
+    };
+}
+
+async function reuseServer(repo, port, fixture) {
+    if (fixture) throw new Error(`Port ${port} is already in use; fixture previews cannot reuse a server.`);
+    const url = `http://${HOST}:${port}/`;
+    let info;
+    try {
+        const response = await fetch(`${url}api/instance`, { signal: AbortSignal.timeout(2000), redirect: "error" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        info = await response.json();
+    } catch (error) {
+        throw new Error(`Port ${port} is already in use by an unrecognized service.`, { cause: error });
+    }
+    if (info?.service !== "aw-factory" || info.protocol !== INSTANCE_PROTOCOL || info.mode !== "live" ||
+        typeof info.repo !== "string" || info.repo.toLowerCase() !== repo.toLowerCase()) {
+        throw new Error(`Port ${port} is already in use by an incompatible factory server or another service.`);
+    }
+    return { repo, url, reused: true, close: async () => {} };
+}
+
+export async function startServer({ repo, port = DEFAULT_PORT, fixture = null }) {
+    const existing = localServers.get(port);
+    if (existing) {
+        if (fixture || existing.fixture || existing.repo.toLowerCase() !== repo.toLowerCase()) {
+            throw new Error(`Port ${port} is already in use by an incompatible factory server.`);
+        }
+        return localHandle(existing, true);
+    }
     const token = randomUUID();
     const source = fixture ? fixtureSource(fixture) : collectorFor(repo);
     const resetEnabled = !fixture;
@@ -58,6 +104,10 @@ export async function startServer({ repo, port = 0, fixture = null }) {
                 return;
             }
             const url = new URL(req.url, `http://${HOST}`);
+            if (url.pathname === "/api/instance") {
+                json(res, 200, { service: "aw-factory", protocol: INSTANCE_PROTOCOL, repo, mode: fixture ? "fixture" : "live" });
+                return;
+            }
             if (url.pathname === "/api/state") {
                 json(res, 200, await source.state(url.searchParams.has("force")));
                 return;
@@ -115,16 +165,25 @@ export async function startServer({ repo, port = 0, fixture = null }) {
             res.writeHead(500, { "Content-Type": "text/plain" }).end(String(error?.message ?? error));
         }
     });
-    await new Promise((resolve, reject) => {
-        server.once("error", reject);
-        server.listen(port, HOST, resolve);
-    });
+    try {
+        await new Promise((resolve, reject) => {
+            server.once("error", reject);
+            server.listen(port, HOST, resolve);
+        });
+    } catch (error) {
+        if (error.code !== "EADDRINUSE") throw error;
+        const local = localServers.get(port);
+        if (local) {
+            if (fixture || local.fixture || local.repo.toLowerCase() !== repo.toLowerCase()) {
+                throw new Error(`Port ${port} is already in use by an incompatible factory server.`);
+            }
+            return localHandle(local, true);
+        }
+        return reuseServer(repo, port, fixture);
+    }
     const actualPort = server.address().port;
     allowedHosts = [`${HOST}:${actualPort}`, `localhost:${actualPort}`];
-    return {
-        server,
-        repo,
-        url: `http://${HOST}:${actualPort}/`,
-        close: () => new Promise((resolve) => server.close(() => resolve())),
-    };
+    const entry = { server, repo, fixture, port: actualPort, url: `http://${HOST}:${actualPort}/`, references: 0 };
+    localServers.set(actualPort, entry);
+    return localHandle(entry, false);
 }
