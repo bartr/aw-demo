@@ -98,9 +98,34 @@ git push
 Create the labels (`aw-reset.yml` creates cycle labels):
 
 ```bash
+
+# create the labels
 for label in aw-demo aw-demo-archived aw:queued aw:pr-opened aw:blocked; do
   gh label create "$label" --repo "$REPO"
 done
+
+# enable Actions to create and approve pull requests
+gh api --method PUT 'repos/{owner}/{repo}/actions/permissions/workflow' -F can_approve_pull_request_reviews=true
+
+if permission=$(gh api "repos/$REPO/actions/permissions/workflow" --jq '.can_approve_pull_request_reviews'); then
+  case "$permission" in
+    true)
+      echo "GitHub Actions can create pull requests."
+      ;;
+    false)
+      echo "Enable 'Allow GitHub Actions to create and approve pull requests' in Settings > Actions > General > Workflow permissions." >&2
+      false
+      ;;
+    *)
+      echo "Could not determine whether GitHub Actions can create pull requests; check repository settings." >&2
+      false
+      ;;
+  esac
+else
+  echo "Could not read workflow permissions; check gh authentication and repository administration access." >&2
+  false
+fi
+
 ```
 
 Set these GitHub Actions secrets with
@@ -140,17 +165,6 @@ If either update fails, resolve the error before continuing. Check the names
 using `env -u GH_TOKEN -u GITHUB_TOKEN gh secret list --repo "$REPO"`; this
 does not verify token values or permissions.
 
-Before starting a cycle, configure repository settings:
-
-1. Open **Settings → Actions → General → Workflow permissions**, enable
-   **Allow GitHub Actions to create and approve pull requests**, and save.
-   If the setting is unavailable, ask the organization administrator to
-   allow it. Without this permission, workers cannot open pull requests.
-2. Protect `main` with the required checks **Build and test NuGet.Services.Status**
-   and **PR size**. The build workflow runs on every pull request so an
-   unrelated PR is not blocked by a path-filtered required check.
-3. Leave auto-merge off; a person reviews every pull request.
-
 ## 5. Preview or start a cycle
 
 Check the PR-creation prerequisite, then preview without resetting anything.
@@ -158,32 +172,8 @@ This check uses the current `gh` credential, which needs repository
 administration read access; it does not change repository settings.
 
 ```bash
-if permission=$(gh api "repos/$REPO/actions/permissions/workflow" --jq '.can_approve_pull_request_reviews'); then
-  case "$permission" in
-    true)
-      echo "GitHub Actions can create pull requests."
-      gh workflow run aw-reset.yml --repo "$REPO" -f dry_run=true
-      ;;
-    false)
-      echo "Enable 'Allow GitHub Actions to create and approve pull requests' in Settings > Actions > General > Workflow permissions." >&2
-      false
-      ;;
-    *)
-      echo "Could not determine whether GitHub Actions can create pull requests; check repository settings." >&2
-      false
-      ;;
-  esac
-else
-  echo "Could not read workflow permissions; check gh authentication and repository administration access." >&2
-  false
-fi
+gh workflow run aw-reset.yml --repo "$REPO" -f dry_run=true
 ```
-
-The check is part of this QuickStart command, not the reset workflow or canvas
-preview; running those directly does not perform it.
-
-In GitHub, open **Actions → AW Demo: Reset**, select the dry run, and verify
-that it succeeded. Review its run summary to see what the reset would change.
 
 To start the cycle from the canvas:
 
