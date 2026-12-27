@@ -74,28 +74,19 @@ Set the reset guard and canvas default to the new repository, then verify both:
 REPO=$(gh repo view --json nameWithOwner --jq '.nameWithOwner | ascii_downcase') &&
   test -n "$REPO" &&
   sed -i "s|bartr/nuget-gallery-aw-demo|$REPO|" .github/workflows/aw-reset.yml .github/extensions/aw-factory/data.mjs
-```
 
-Verify that both settings now name your repository:
+# Verify that both settings now name your repository:
 
-```bash
 grep -F "$REPO" .github/workflows/aw-reset.yml .github/extensions/aw-factory/data.mjs
-```
 
-The workflows are already active under `.github/workflows`; do not rename a
-workflow folder.
-Commit and push the repository-specific changes:
+# Commit and push the repository-specific changes:
 
-```bash
 git add .
-git diff --cached --check
 git commit -m "Configure agentic workflow factory for this repository"
 git push
 ```
 
 ## 4. Configure GitHub
-
-Create the labels (`aw-reset.yml` creates cycle labels):
 
 ```bash
 
@@ -177,14 +168,12 @@ gh workflow run aw-reset.yml --repo "$REPO" -f dry_run=true
 
 To start the cycle from the canvas:
 
-1. Ask Copilot to open the **Agentic Workflow Factory** canvas. With VS Code
-   Remote - SSH, if the panel is not visible locally, open the **Ports** tab,
-   forward port `4317`, and open the forwarded local address. Keep the port
-   private: the canvas can dispatch a confirmed reset.
-2. Select **Reset demo…**, then **Start a new cycle afterwards**.
-3. Select **Preview reset (dry run)** and review the plan. The canvas runs its
+1. Ask Copilot to ```open the Agentic Workflow Factory canvas```
+2.With VS Code Remote - SSH, if the panel is not visible locally, open the **Ports** tab, forward port `4317`, and open the forwarded local address. Keep the port private: the canvas can dispatch a confirmed reset.
+4. Select **Reset demo…**, then **Start a new cycle afterwards**.
+5. Select **Preview reset (dry run)** and review the plan. The canvas runs its
    own dry run; it does not reuse the one above.
-4. When ready, select **Reset demo**. This applies the reset, then starts the
+6. When ready, select **Reset demo**. This applies the reset, then starts the
    assessment, intake, and workers. A reset can close or delete demo items and
    branches; the new cycle consumes AI credits.
 
